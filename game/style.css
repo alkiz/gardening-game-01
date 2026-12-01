@@ -1,0 +1,165 @@
+/* Sunnypatch Garden — warm soil-and-sky palette, beds are the hero. */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  background: linear-gradient(#bfe8ff 0%, #e8f7d9 45%, #cfe8a8 100%);
+  color: #2e3d1f;
+}
+#app { max-width: 1280px; margin: 0 auto; padding: 10px 14px 20px; }
+header {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  background: #fffdf5; border: 3px solid #8a6d3b; border-radius: 14px;
+  padding: 8px 14px; box-shadow: 0 3px 0 #8a6d3b;
+}
+.logo { font-size: 24px; font-weight: 800; color: #4a6b1f; }
+.logo small { font-size: 13px; font-weight: 400; color: #7a8a5a; display: block; }
+.hud { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.coins, .day, .weather {
+  background: #fff3c4; border: 2px solid #d9a441; border-radius: 999px;
+  padding: 5px 12px; font-weight: 700; font-size: 15px; white-space: nowrap;
+}
+.day { background: #dff3ff; border-color: #6aa9d8; }
+.weather { background: #e6f7e6; border-color: #7cb87c; }
+.daybar { width: 90px; height: 10px; background: #e0d9c0; border-radius: 99px; overflow: hidden; border: 1px solid #b8a67a; }
+.daybar-fill { height: 100%; background: linear-gradient(90deg, #ffd54a, #ff9d2e); }
+.hbtn {
+  border: 2px solid #8a6d3b; background: #fff; border-radius: 10px;
+  padding: 6px 10px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+.hbtn:hover { background: #fff3c4; }
+.hbtn.endday { background: #ffe082; }
+
+/* Season calendar: 4 seasons x 7 days, current day highlighted. */
+#calendarWrap {
+  margin-top: 10px; background: #fffdf5; border: 3px solid #8a6d3b;
+  border-radius: 14px; padding: 8px 12px; box-shadow: 0 3px 0 #8a6d3b;
+}
+.cal-title { font-weight: 800; font-size: 15px; margin-bottom: 6px; color: #4a6b1f; }
+#calendar { display: flex; gap: 10px; }
+.season-block { flex: 1; }
+.season-block h3 { margin: 0 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+.season-block.spring h3 { color: #c2187a; }
+.season-block.summer h3 { color: #d97b00; }
+.season-block.autumn h3 { color: #a34d00; }
+.season-block.winter h3 { color: #2b6cb0; }
+.season-days { display: flex; gap: 3px; }
+.day-cell {
+  flex: 1; text-align: center; font-size: 12px; font-weight: 700;
+  padding: 5px 0; border-radius: 7px; background: #f0ead6; color: #8a7a52;
+}
+.season-block.spring .day-cell { background: #ffe3f1; }
+.season-block.summer .day-cell { background: #fff0c2; }
+.season-block.autumn .day-cell { background: #ffe4c7; }
+.season-block.winter .day-cell { background: #ddeeff; }
+.day-cell.past { opacity: 0.55; text-decoration: line-through; }
+.day-cell.today { outline: 3px solid #d32f2f; background: #fff !important; color: #d32f2f; transform: scale(1.15); }
+
+main { display: flex; gap: 14px; margin-top: 12px; align-items: flex-start; }
+.garden-col { flex: 1; min-width: 0; }
+.side { width: 300px; flex-shrink: 0; display: flex; flex-direction: column; gap: 12px; }
+section h2 { margin: 4px 0 8px; font-size: 17px; color: #3c5a1a; }
+.garden-col > section, .side section {
+  background: #fffdf5; border: 3px solid #8a6d3b; border-radius: 14px;
+  padding: 10px 12px; box-shadow: 0 3px 0 #8a6d3b;
+}
+.side section { padding: 10px 12px; }
+
+#tools { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.tool {
+  border: 2px solid #8a6d3b; background: #f7f1dd; border-radius: 10px;
+  padding: 7px 12px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+.tool.active { background: #ffd54a; border-color: #d32f2f; box-shadow: 0 0 0 2px #ffd54a; }
+#hand {
+  background: #e8f5d6; border: 2px dashed #7cb87c; border-radius: 10px;
+  padding: 7px 10px; margin-bottom: 10px; font-size: 15px;
+}
+#hand b { font-size: 16px; }
+#handHint { color: #5a6b3a; font-size: 13px; }
+
+#beds { display: flex; flex-direction: column; gap: 8px; }
+.bed {
+  background: #a9804f; border: 3px solid #6d4c1f; border-radius: 12px;
+  padding: 6px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+}
+.plot {
+  background: #6b4a26; border-radius: 10px; border: 2px solid #4e3315;
+  min-height: 88px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  cursor: pointer; position: relative; padding: 3px; text-align: center;
+}
+.plot:hover { outline: 3px solid #ffd54a; }
+.plot .art { font-size: 34px; line-height: 1; }
+.plot .art.young { opacity: 0.75; transform: scale(0.8); }
+.plot .art.ready { animation: bob 1s ease-in-out infinite; }
+/* Staged screenshots: freeze the bob so the same seed renders the same pixels. */
+body.staged .plot .art.ready { animation: none; }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.plot .stage { font-size: 11px; font-weight: 700; color: #ffe9b0; margin-top: 3px; }
+.plot .stage.ready-tag { color: #ffe082; background: #d32f2f; border-radius: 99px; padding: 1px 8px; }
+.plot .water { font-size: 12px; color: #bfe8ff; margin-top: 2px; }
+.plot .water.dry { color: #e8c98a; }
+.plot .growthbar { width: 80%; height: 6px; background: #4e3315; border-radius: 99px; margin-top: 4px; overflow: hidden; }
+.plot .growthbar > div { height: 100%; background: #8bc34a; }
+.plot.empty { background: #7a5630; }
+.plot.empty .art { font-size: 22px; opacity: 0.5; }
+.plot .bed-label { position: absolute; top: 2px; left: 6px; font-size: 10px; color: #d9c49a; font-weight: 700; }
+
+.hint { font-size: 13px; color: #5a6b3a; margin: 10px 2px 0; line-height: 1.5; }
+
+/* Seed / harvest rows and shop */
+.inv-row, .shop-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 8px; border-radius: 9px; background: #f7f1dd; margin-bottom: 6px;
+  cursor: pointer; border: 2px solid transparent;
+}
+.inv-row.selected { border-color: #d32f2f; background: #ffe082; }
+.inv-row .emoji, .shop-row .emoji { font-size: 24px; }
+.inv-row .name, .shop-row .name { font-weight: 700; flex: 1; }
+.inv-row .name small, .shop-row .name small { display: block; font-weight: 400; color: #7a8a5a; font-size: 12px; }
+.inv-row .count { font-weight: 800; font-size: 16px; background: #fff; border-radius: 99px; padding: 2px 10px; border: 1px solid #d9c98a; }
+.inv-row .price, .shop-row .price { font-weight: 700; color: #8a6d3b; }
+.buy-btn {
+  border: 2px solid #4a6b1f; background: #8bc34a; color: #fff; border-radius: 8px;
+  padding: 4px 10px; font: inherit; font-weight: 700; cursor: pointer;
+}
+.buy-btn:disabled { opacity: 0.45; cursor: default; }
+.season-tag { font-size: 11px; font-weight: 700; background: #dff3ff; border-radius: 99px; padding: 1px 7px; color: #2b6cb0; }
+.season-tag.now { background: #ffd54a; color: #7a4d00; }
+.sell {
+  width: 100%; border: 2px solid #8a6d3b; background: #ffd54a; border-radius: 10px;
+  padding: 9px; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 2px;
+}
+.sell:disabled { opacity: 0.45; cursor: default; }
+.empty-note { color: #8a7a52; font-size: 13px; font-style: italic; }
+
+/* Toast + overlays */
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
+  background: #2e3d1f; color: #fff; padding: 10px 18px; border-radius: 99px;
+  font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 50;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.bad { background: #b3261e; }
+.toast.good { background: #2e7d32; }
+.overlay {
+  position: fixed; inset: 0; background: rgba(30, 45, 15, 0.72);
+  display: flex; align-items: center; justify-content: center; z-index: 40;
+}
+.overlay.hidden { display: none; }
+.panel {
+  background: #fffdf5; border: 4px solid #8a6d3b; border-radius: 18px;
+  max-width: 560px; width: 92%; padding: 24px 28px; text-align: center;
+  box-shadow: 0 12px 40px rgba(0,0,0,.4);
+}
+.panel h1 { margin: 0 0 8px; color: #4a6b1f; font-size: 30px; }
+.panel h1 span { font-size: 34px; }
+.panel p { line-height: 1.55; color: #4a5a35; }
+.howto { text-align: left; background: #f7f1dd; border-radius: 12px; padding: 12px 14px; line-height: 1.65; font-size: 14px; margin: 12px 0; }
+.big-btn {
+  border: 3px solid #4a6b1f; background: #8bc34a; color: #fff; border-radius: 12px;
+  padding: 12px 26px; font: inherit; font-size: 18px; font-weight: 800; cursor: pointer;
+}
+.big-btn:hover { background: #7cb342; }
+#endStars { font-size: 34px; color: #ffb300; letter-spacing: 4px; margin: 6px 0; }
+#endStats, #seasonStats { text-align: left; background: #f7f1dd; border-radius: 12px; padding: 12px 16px; line-height: 1.8; margin: 12px 0; font-size: 15px; }

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunnypatch Garden — Grow, Water, Harvest</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="logo">🌻 Sunnypatch Garden <small>Plant · Water · Harvest — a full year in the garden</small></div>
+    <div class="hud">
+      <span class="coins" id="coins">🪙 40</span>
+      <span class="day" id="dayText">🌷 Spring · Day 1 / 28</span>
+      <span class="weather" id="weatherText">☀️ Sunny</span>
+      <div class="daybar"><div class="daybar-fill" id="dayBar" style="width:0%"></div></div>
+      <button class="hbtn" id="muteBtn">🔊 Sound</button>
+      <button class="hbtn" id="pauseBtn">⏸ Pause</button>
+      <button class="hbtn endday" id="endDayBtn">⏭ End Day</button>
+    </div>
+  </header>
+
+  <section id="calendarWrap" aria-label="Season calendar">
+    <div class="cal-title">📅 Season Calendar</div>
+    <div id="calendar"></div>
+  </section>
+
+  <main>
+    <section class="garden-col">
+      <h2>🌱 Garden Beds — click a plot with your tool</h2>
+      <div id="tools">
+        <button class="tool" data-tool="seeds" id="toolSeeds">🌱 Plant Seeds</button>
+        <button class="tool active" data-tool="can" id="toolCan">💧 Watering Can</button>
+        <button class="tool" data-tool="harvest" id="toolHarvest">🧺 Harvest</button>
+        <button class="tool" data-tool="shovel" id="toolShovel">🪓 Clear Plot</button>
+      </div>
+      <div id="hand">🖐️ In hand: <b id="handText">💧 Watering Can</b> <span id="handHint">— click a plot to water it</span></div>
+      <div id="beds"></div>
+      <p class="hint">Keys: <b>1–6</b> pick a seed · <b>W</b> watering can · <b>H</b> harvest · <b>X</b> clear · <b>Space</b> end day · <b>P</b> pause · <b>M</b> mute. Rain waters every plot for free; crops grow fastest in their favourite season.</p>
+    </section>
+
+    <aside class="side">
+      <section>
+        <h2>🌰 Seed Inventory</h2>
+        <div id="seeds"></div>
+      </section>
+      <section>
+        <h2>🧺 Harvest Inventory</h2>
+        <div id="harvest"></div>
+        <button id="sellBtn" class="sell">💰 Sell All Harvest</button>
+      </section>
+      <section>
+        <h2>🛒 Seed Shop</h2>
+        <div id="shop"></div>
+      </section>
+    </aside>
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<div class="overlay" id="startOverlay">
+  <div class="panel">
+    <h1><span>🌻</span> Sunnypatch Garden</h1>
+    <p>A whole year in your own little garden. Plant seeds, keep them watered, harvest at the perfect moment and sell the crop — then spend the coins on more seeds before the seasons turn.</p>
+    <div class="howto">
+      <b>How to play</b><br>
+      1️⃣ Pick a seed from your <b>Seed Inventory</b>, then click an empty plot to plant it.<br>
+      2️⃣ Grab the <b>💧 Watering Can</b> and click a plot to water it — thirsty crops do not grow.<br>
+      3️⃣ Crops grow through <b>seed → seedling → sprout → growing → ready</b>. Rain waters everything for free.<br>
+      4️⃣ Click a glowing ready crop with the <b>🧺 Harvest</b> tool, then <b>Sell All</b> for coins.<br>
+      5️⃣ Each crop loves one season and grows half as fast in Winter — plant what the season rewards.<br>
+      ⌨️ Keys: 1–6 seeds · W can · H harvest · X clear · Space end day · P pause · M mute.
+    </div>
+    <button class="big-btn" id="startBtn">Start Gardening ▶</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="pauseOverlay">
+  <div class="panel">
+    <h1>⏸ Paused</h1>
+    <p>Your crops are waiting patiently. Take a breath.</p>
+    <button class="big-btn" id="resumeBtn">Resume ▶</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="seasonOverlay">
+  <div class="panel">
+    <h1 id="seasonTitle">🍂 Autumn arrives</h1>
+    <div id="seasonStats"></div>
+    <button class="big-btn" id="seasonBtn">Keep Gardening ▶</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="endOverlay">
+  <div class="panel">
+    <h1 id="endTitle">🎉 A Year in the Garden!</h1>
+    <div id="endStars">★★★</div>
+    <div id="endStats"></div>
+    <button class="big-btn" id="playAgainBtn">Play Again ↻</button>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
